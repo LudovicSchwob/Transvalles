@@ -250,8 +250,8 @@ Since the set of nuclear intervals of finite lattice has a minimal element $[\Lm
    A finite meet-semidistributive lattice is a nuclear interval if and only if for all atoms $w$ of $\L$, $\kappa(w)$ is a coatom of $\L$.
 \end{lem}
 \begin{proof}
-Without loss of generality, we take $\L=[x,y]$. If $x=y$, the result is trivial, so we assume $x<y$.
- Assume that $[x,y]$ is nuclear, so that $x$ is the meet of lower covers of $y$. For all $a\gtrdot\Lmin$, we have $a\nleq x$, so there exists $c$ a coatom with $a\nleq x$. This gives $a\wedge c=x$, so $c\le \kappa(a)$. We have $\kappa(a)\neq y$, since $y\wedge a=a\neq x$. As $c$ is a coatom, $\kappa(a)=c$.
+Let $\L=[x,y]$. If $x=y$, the result is trivial, so we assume $x<y$.
+ Assume that $[x,y]$ is nuclear, so that $x$ is the meet of lower covers of $y$. For all $a\gtrdot\Lmin$, we have $a\nleq x$, so there exists $c$ a coatom with $a\nleq c$. This gives $a\wedge c=x$, so $c\le \kappa(a)$. We have $\kappa(a)\neq y$, since $y\wedge a=a\neq x$. As $c$ is a coatom, $\kappa(a)=c$.
  
 Conversely, assume that $\kappa(a)$ is a coatom for all atoms $a$ of $[x,y]$. Let $m=\bigwedge_{a\gtrdot x}\kappa(a)$, and suppose $m>x$. Then there is some atom $a$ with $a\le m$, thus $a\le \kappa(a)$ and $a=a\vee \kappa(a)=x$, which is a contradiction. Hence, $m=x$, and $[x,y]$ is conuclear.
 \end{proof}
@@ -298,14 +298,17 @@ We have seen in Lemma~\ref{lem:conuclear} that in a nuclear interval $[x,y]$, we
 	In the following, $\L$ is a finite semidistributive lattice.
 	
 	\begin{defi}
-		$K_\L$ is the set of atoms $a\in \L$ such that $\kappa(a)$ is a coatom of $\L$.
+	Let $[x,y]$ be an interval of $\L$. $K^\L_{[x,y]}$ is the set of join-irreducibles $j\in \JIrr(L)$ such that there exists some atom $a$ and some coatom $b$ of $[x,y]$ such that $\joinlabel(x,a)=\joinlabel(b,y)=j$.
 	\end{defi}
+	
+	Note that $\joinlabel(x,a)=\joinlabel(b,y)=j$ if and only if $\kappa_{[x,y]}(a)=b$ with $a=j\vee x$.
+	
 	\begin{prop}
 	  \label{pr:transval_triplets}
-	Let $\L$ be a finite semidistributive lattice. Transvals of $\L$ are the pairs $\left(\bigvee J, \bigwedge \kappa_{[x,y]}(J)\right)$ where $[x,y]$ is an interval of $\L$ and $J\subseteq K_{[x,y]}$.
+	Let $\L$ be a finite semidistributive lattice. Transvals of $\L$ are the pairs $$\left(x\vee \bigvee J, y \wedge\bigwedge \kappa(J)\right)$$ where $[x,y]$ is an interval of $\L$ and $J\subseteq K^\L_{[x,y]}$.
 	\end{prop}
 	\begin{proof}
-	   It is straightforward to show that $\popdown\left(\bigvee J\right)\le x\le y$ and $\popup\left(\bigwedge \kappa(J)\right)\ge y\ge x$. Conversely, if $(a,b)$ is a transval of $\L$ with $x:=a\wedge b$ and $y:=a\vee b$, for all $c$ such that $x\lessdot c \le a$, there exists $d\lessdot y$ such that $c\nleq d$ (if not, we would have $c \le \bigwedge_{b\le d\lessdot y}d=b$ and $c\le x$). Hence we have $b\le \kappa_{[x,y]}(c)\lessdot y$. Dually, each coatom of $[x,y]$ which is above $b$ corresponds to an atom above $a$, implying that $(a,b)=\left(\bigvee J ,\bigvee \kappa{[x,y]}(J)\right)$ where $J=\{c:x\lessdot c\le a\}$ and we have $\kappa{[x,y]}(J)=\{d:b\le d\lessdot y\}$, so $J\subseteq K_{[x,y]}$.
+	   It is straightforward to show that $\popdown\left(x\vee \bigvee J\right)\le x\le y$ and $\popup\left(y\wedge \bigwedge \kappa(J)\right)\ge y\ge x$. Conversely, if $(a,b)$ is a transval of $\L$ with $x:=a\wedge b$ and $y:=a\vee b$, for all $c$ such that $x\lessdot c \le a$, there exists $d\lessdot y$ such that $c\nleq d$ (if not, we would have $c \le \bigwedge_{b\le d\lessdot y}d=b$ and $c\le x$). Hence we have $b\le \kappa(c)\lessdot y$. Dually, each coatom of $[x,y]$ which is above $b$ corresponds to an atom above $a$, implying that $(a,b)=\left(x\vee\bigvee J ,y\wedge\bigwedge \kappa(J)\right)$ where $J=\{c:x\lessdot c\le a\}$ and we have $\kappa{[x,y]}(J)=\{d:b\le d\lessdot y\}$, so $J\subseteq K^\L_{[x,y]}$.
 	\end{proof}
   \begin{cor}\label{ExactTransvalCorollary}
 	   All transvals of a finite semidistributive lattice are exact transvals.
@@ -317,7 +320,7 @@ We have seen in Lemma~\ref{lem:conuclear} that in a nuclear interval $[x,y]$, we
 		\label{cor:bijection_transvals}
 	\end{cor}
 	
-	Corollary~\ref{cor:bijection_transvals} is useful for enumeration purposes, as $|\Trv(\L)|=\sum_{x\le y}2^{|K_{[x,y]}|}$. Other methods for enumerating transvals will be discussed in Section~\ref{sec:trv_cjr}.
+	Corollary~\ref{cor:bijection_transvals} is useful for enumeration purposes, as $|\Trv(\L)|=\sum_{x\le y}2^{|K^\L_{[x,y]}|}$. Other methods for enumerating transvals will be discussed in Section~\ref{sec:trv_cjr}.
 
 	\begin{prop}
 		Let $[x,y]$ be an interval of $\L$. $(y,x)$ is a transval of $\L$ if and only if $[x,y]$ is a nuclear interval.
@@ -473,15 +476,18 @@ where $1$ is the maximal element of $\L$, and $m\in \MIrr(\L)$.
 	\begin{itemize}
 	\item $(0,j)\mapsto (m,m)$ and $(j,j)\mapsto (m,1)$;
 	\item $(0,j)\mapsto(m^*, m)$ and $(j,j_*)\mapsto(m, 1)$;
-	\item $(j_*,j\mapsto(m, m)$ and $(j,j)\mapsto(m, m^*)$;
+	\item $(j_*,j)\mapsto(m, m)$ and $(j,j)\mapsto(m, m^*)$;
 	\item $(j_*,j)\mapsto(m^*, m)$ and $(j,j_*)\mapsto(m , m^*)$;
 	\end{itemize}
 	where $m=\kappa(j)$.
 \end{prop}
+\begin{proof}
+  
+\end{proof}
 
 \subsection{Cover relations}
 
-Cover relations of $\Fac_\L$ are also of the form $(x,y_1)\lessdot (x,y_2)$ or $(x_1,y)\lessdot (x_2,y)$.
+Cover relations of $\Fac_\L$ are of the form $(x,y_1)\lessdot (x,y_2)$ (with $y_1\lessdot y_2$ in $\L$) or $(x_1,y)\lessdot (x_2,y)$ (with $x_1\lessdot x_2$ in $\L$) .
 
 Cover relations of $\Trv_\L$ are also of the form $(x,y_1)\lessdot (x,y_2)$ or $(x_1,y)\lessdot (x_2,y)$. This comes from the fact that for all $(a,b)\le (c,d)\in \Trv_\L$, we have $a_*\le b\le d$ and $a\le c\le d^*$, hence $(a,d)$ is a transval of $\L$ with $(a,b)\le (a,d)\le (c,d)$.
 
@@ -553,15 +559,15 @@ It is clear from this definition that a spine transval is an interval if and onl
 \begin{defi}
    A \defn{spine face} is a spine interval which is a also a face. A \defn{spine face transval} is a spine transval which is a face transval.
 \end{defi}
-Spine faces and spine face transvals do not form a lattice in general, which leads us to the following stricter definition.
+
+The faces intersecting the spine of such lattices does not always form a semidistributive lattice (consider for example $\mathbf{Camb}_{s_2s_1s_3}$, $\mathbf{Jura}_{132}$, or the Hochschild lattice $\mathbf{Tr}_3$).
+This leads us to the following stricter definition.
 
 \begin{defi}
    A strong spine face (resp. strong spine face transval) is a spine face (resp. spine face transval) $(x,y)$ such that for all $z\in \Spine(\L)$, the join and meet in the lattice of faces (resp. face transvals) $(x,y)\vee (z,z)$ and $(x,y)\wedge (z,z)$ are also spine faces (resp. spine face transvals).
 \end{defi}
 
-\ludovic{Spine intervals in the Tamari lattices are the infinitely modern intervals of Baptiste. I found another family of intervals counted by the same sequence, by taking MOP of the Galois graph of $\Int_{\Tam_n}$ and adding edges $(x,1)\rightarrow (y,0)$ whenever $(x,y)$ is not surjective in $\JIrrGraph(\Tam_n)$}
-
-In the Tamari lattice, all spine faces are strong.
+In the Tamari lattice, all spine faces are strong, and they form a lattice which is isomorphic to the lattice of nested topologies.
 
 \begin{prop}
    Spine intervals and spine transvals of a finite semidistributive and extremal lattice $\L$ form a lattice with the same properties; more precisely:
@@ -577,11 +583,55 @@ In the Tamari lattice, all spine faces are strong.
 
 
 Spine intervals of a semidistributive and extremal lattice $\Pairs(\rightarrow)$ form (conjecturally) a lattice  $\Pairs(\rightarrow_{\SpIntGraph})$, where $\SpIntGraph(\Sha)$ is the set of pairs $(x,k)$ with $x\in \Sha$ and $k\in \{0,1\}$, endowed with the binary relation where $(x, 0)\rightarrow_\SpIntGraph(y,0)$ and $(x, 1)\rightarrow_{\SpIntGraph}(y,1)$ if $x\rightarrow y$, and $(x, 0)\rightarrow_{\SpIntGraph}(y,1)$ if $x\le y$ in $\SpinePos$, the transitive closure of $\rightarrow$.
-Spine intervals of Tamari seem to coincide with infinitely modern intervals, which are counted by the same sequence as ternary trees~\cite{Rogn18}.
+%Spine intervals of Tamari seem to coincide with infinitely modern intervals, which are counted by the same sequence as ternary trees~\cite{Rogn18}.
 
-The faces intersecting the spine of such lattices does not always form a semidistributive lattice (consider for example $\mathbf{Camb}_{s_2s_1s_3}$, $\mathbf{Jura}_{132}$, or the Hochschild lattice $\mathbf{Tr}_3$). However the spine faces of the Tamari lattice form a semidistributive and extremal lattice, which is isomorphic to the lattice of nested topologies.
 
 We define $\SpTrvGraph(\Sha)$ as the set of pairs $(x,k)$ with $x\in \Sha$ and $k\in \{0,1\}$, endowed with the binary relation where $(x, 0)\rightarrow_\SpTrvGraph(y,0)$ and $(x, 1)\rightarrow_\SpTrvGraph(y,1)$ if $x\rightarrow y$, and $(x, 0)\rightarrow_\SpTrvGraph(y,1)$ if $x< y$ in $\SpinePos$.
+
+\subsection{Spine transvals of the Tamari lattice}
+
+\ludovic{Spine intervals in the Tamari lattices are the infinitely modern intervals of Baptiste. I found another family of intervals counted by the same sequence, by taking MOP of the Galois graph of $\Int_{\Tam_n}$ and adding edges $(x,1)\rightarrow (y,0)$ whenever $(x,y)$ is not surjective in $\JIrrGraph(\Tam_n)$ (See section "Meet-closure of faces")}
+
+ Binary trees with $n$ nodes are labelled by $1,\dots,n$ in in-order. For a
+binary tree $T$ and nodes $u\neq v$, we write $u\lhd_T v$ if $u$ is a
+descendant of $v$. 
+We set
+$$\operatorname{Dec}(T):=\{(u,v): u\lhd_T v,\ u>v\},\qquad \operatorname{Inc}(T):=\{(u,v): u\lhd_T v,\ u<v\}.$$
+Thus $(u,v)\in\operatorname{Dec}(T)$ if and only if $u$ lies in the right
+subtree of $v$. For $S,T\in \Tam_n$, we have $S\le T$ if and only if
+$\operatorname{Dec}(S)\subseteq\operatorname{Dec}(T)$, if and only if
+$\operatorname{Inc}(T)\subseteq\operatorname{Inc}(S)$. The interval-poset of
+$[S,T]$ is $P_{[S,T]}:=\operatorname{Dec}(S)\cup\operatorname{Inc}(T)$, and a
+tree $Z$ lies in $[S,T]$ if and only if all relations of $P_{[S,T]}$ hold in
+$Z$. A binary tree $T\in \Tam_n$ lies in the spine of $\Tam_n$ if and only if it is a path, \emph{i.e.}, $\lhd_T $ is a total order on $\{1,\dots ,n\}$, and there are $2^{n-1}$ of these trees.
+
+In~\cite{Rogn18}, the author introduced the infinitely modern intervals of the Tamari lattice. We use the following characterization of these intervals. Let $\operatorname{ir}(P)$ be the smallest $k$ with
+$k\lhd k+1$ in $P$ (or $n$ if there is none), and $\operatorname{dr}(P)$
+the largest $i$ with $i\lhd i-1$ in $P$ (or $1$ if there is none). 
+\begin{prop}[{\cite[Proposition 5.3]{Rogn18}}]
+Let $P$ be an interval-poset of size $n$. Then $P$ is infinitely modern if and only if  $\operatorname{dr}(P ) \le \operatorname{ir}(P )$.
+\end{prop}
+
+For a tree $T\in \Tam_n$ and $1\le k<n$, the nodes $k$ and $k+1$ are always comparable:
+either $k+1\lhd_T k$ or $k\lhd_Z k+1$. Let
+$D(Z):=\{k: k+1\lhd_T k\}$ and $I(T):=\{k: k\lhd_T k+1\}$, so that
+$\{1,\dots,n-1\}=D(T)\sqcup I(T)$. 
+These two sets give respectively the positions of left and right leaves in $T$, \emph{i.e.}, its canopy. A binary tree $T$ is a path if and only if $D(T)=\{1,\dots,a-1\}$ for some $1\le a < n$, and we have $\operatorname{dr}(T)=\max D(T)$ and $\operatorname{ir}(T)=\min I(T)-1$.
+
+\begin{prop}
+    An interval of the Tamari lattice is a spine interval if and only if it is infinitely modern.
+\end{prop}
+\begin{proof}
+($\Rightarrow$) Let $Z\in[S,T]$ be a path. We have $D(S)\subseteq D(Z)$ and $I(T)\subseteq I(Z)$ and $D(Z)=\{1,\dots,a-1\}$ for some $a$, hence $\max D(S)< a\le \min I(T)$.
+
+($\Leftarrow$) Assume that $[S,T]$ is infinitely modern, and let $a:=\max D(S)$, so that $a<\min I(T)$. Consider the
+chains
+$A:\ a+1\lhd a\lhd\dots\lhd 1 \qquad\text{and}\qquad B:\ a+1\lhd a+2\lhd\dots\lhd n .$
+
+Every linear order $\prec$ on $\{1,\dots,n\}$ containing $A$ and $B$ satisfies the axioms of Tamari interval-posets.
+
+\ludovic{construct a path $Z$ in $[S,T]$ containing $A$ and $B$}
+\end{proof}
 
 	\begin{table}[H]
 		\centering
@@ -596,6 +646,64 @@ We define $\SpTrvGraph(\Sha)$ as the set of pairs $(x,k)$ with $x\in \Sha$ and $
 		\caption{\centering The number of spine faces, spine intervals, spine face transvals and spine transvals of $\Tam_n$.}
 	\end{table}
 	
+\section{Meet-closure of faces}
+Let $\L$ be a finite semidistributive lattice. For $a\le b$, the meet of
+all faces $[x,y]\ge[a,b]$ in $\Int(\L)$ is
+$\bigl[\bigwedge\{x\ge a: b\le\popup(x)\},\,b\bigr]$. Consequently, the
+meet-closure of the faces in $\Int(\L)$ is
+$$\{[a,b]: a=\textstyle\bigwedge\{x\ge a: b\le\popup(x)\}\}.$$
+In particular, the meet-closure of faces contains intervals $[a,b]$ with $b\le\popup(a)$, since such intervals can be obtained as $[a,b]=[a,\popup(a)]\wedge[b,b]$.
+
+\ludovic{A108447 is mentioned in \cite[Proposition 7.11]{BGPPST26}, interpretation ?}
+
+For $\L=\Tam_n$, all intervals $[a,b]$ in the meet-closure of $\Fac_\L$ in $\Int_\L$ verify $b\le\popup(a)$.
+The left edges of a binary tree $T$ form disjoint maximal left chains, which partition the set internal nodes.
+Let $C$ be such a chain, with nodes $c_1<\dots<c_k$ (so $c_k$ is its top node), and let $R_i$ be the right subtree of $c_i$. Replacing the left comb on $C$ by any binary tree $\beta$ on $c_1<\dots<c_k$, and plugging $R_i$ into the in-order slot between $c_i$ and $c_{i+1}$ (and $R_k$ after $c_k$), gives a new binary tree. Doing this for all chains simultaneously gives a map
+$$\Phi_T:\prod_{C}\Tam_{|C|}\longrightarrow\Tam_n .$$
+
+\begin{prop}
+\label{pr:left_chain_product}
+$\Phi_T$ is an isomorphism onto the interval $[T,\popup(T)]$. In particular $$|[T,\popup(T)]|=\prod_{C}\operatorname{Cat}(|C|),$$ 
+the product being over the maximal left chains of $T$.
+\end{prop}
+
+\begin{prop}
+The number of intervals $[S,T]$ of $\Tam_n$ with $T\le \popup(S)$ is
+$\frac{1}{2n+1}\binom{3n}{n}$.
+\end{prop}
+\begin{proof}
+By Proposition~\ref{pr:left_chain_product}, the number of such intervals is $\sum_T\prod_C\operatorname{Cat}(|C|)$. 
+Let $$F(z)=\sum_T z^{|T|}\prod_C\operatorname{Cat}(|C|).$$
+Decompose a nonempty tree $T$ along the maximal left chain $c_1<\dots<c_k$ of its root. The right subtrees $R_1,\dots,R_k$ are arbitrary, and the other maximal left chains of $T$ are those of the $R_i$. Hence
+$$F(z)=1+\sum_{k\ge1}\operatorname{Cat}(k)\,z^kF(z)^k=\mathcal C(zF(z)),$$
+where $\mathcal C(u)=\sum_{k\ge0}\operatorname{Cat}(k)u^k$ satisfies $\mathcal C(u)=1+u\,\mathcal C(u)^2$. Therefore $F=1+zF\cdot F^2=1+zF^3$, which is the generating function of ternary trees.
+\end{proof}
+
+	\begin{table}[H]
+		\centering
+		\begin{tabular}{cccccccccccc}
+		\toprule
+		   $n$ & $1$& $2$ &$3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & $10$ & $11$  \\ \midrule 
+			$A001764$ & $1$ & $3$ & $12$ & $55$ & $273$ & $1428$ & $7752$ & $43263$ & $246675$ & $1430715$ & $8414640$ \\ \midrule 
+		    $A108447$ & $1$ & $4$ & $20$ & $113$ & $688$ & $4404$ & $29219$ & $199140$ & $1385904$ & $9807820$ & $70364704$ \\  \bottomrule
+		\end{tabular}
+		\caption{\centering The size of the meet-closure of $\Fac_\L$ in $\Int_\L$, and the size of the meet-closure of $\Trf_\L$ in $\Trv_\L$, for $\L=\Tam_n$.}
+	\end{table}
+	
+
+	\begin{table}[H]
+		\centering
+		\begin{tabular}{cccccccccccc}
+		\toprule
+		   $n$ & $1$& $2$ &$3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & $10$ & $11$  \\ \midrule 
+		 & $1$ & $3$ & $15$ & $108$ & $1026$ & $12183$ & & & &  &  \\ \midrule 
+		 & $1$ & $4$ & $24$ & $201$ & $2185$ & $29348$ & & & &  &   \\  \bottomrule
+		\end{tabular}
+		\caption{\centering The size of the meet-closure of $\Fac_\L$ in $\Int_\L$, and the size of the meet-closure of $\Trf_\L$ in $\Trv_\L$, for $\L=(\Ss_n,\le_R)$.}
+	\end{table}
+
+
+
 
 \section{Essential transvals}
 
@@ -613,7 +721,7 @@ We define $\SpTrvGraph(\Sha)$ as the set of pairs $(x,k)$ with $x\in \Sha$ and $
 		  $A002212$ & $1$ & $3$ & $10$ & $36$ & $137$ & $543$ & $2219$ & $9285$ &$39587$ & $171369$ & $751236$ \\ \midrule 
 		    $A005572$ & $1$ & $4$ & $17$ & $76$ & $354$ & $1704$ & $8421$ & $42508$ & $218318$ & $1137400$ & $5996938$ \\  \bottomrule
 		\end{tabular}
-		\caption{\centering The number of essential faces, and essentia face transvals of $\Tam_n$.}
+		\caption{\centering The number of essential faces, and essential face transvals of $\Tam_n$.}
 	\end{table}
 
 \section{Canonical join-representations}
@@ -851,26 +959,73 @@ $\Trv(\Tam_n)$  contains the lattice of faces of $\Tam_n $ as a subposet of its 
 	
 	\section{Transvals of the weak order}
 	
-	Let $\mathfrak g$ be a finite-dimensional complex semisimple Lie algebra, $W$ its Weyl group, and $U_q(\mathfrak g)$ the quantized enveloping algebra of $\mathfrak g$. Heckenberger and Kolb~\cite{HeKo12} showed that homogeneous right coideal subalgebras of $U_q(\mathfrak g)$ are in bijection with triples $(x,u,J)$ where $x,u\in W$ with $u^{-1}\le_R x$ and $J\subseteq \Pi\cap x\Pi$, where $\Pi$ denotes a fixed basis of the root system of $\mathfrak g$. We show that they are also in bijection with transvals of the weak order.
+	Let $\mathfrak g$ be a finite-dimensional complex semisimple Lie algebra, $W$ its Weyl group, and $U_q(\mathfrak g)$ the quantized enveloping algebra of $\mathfrak g$. Heckenberger and Kolb~\cite{HeKo12} showed that homogeneous right coideal subalgebras of $U_q(\mathfrak g)$ are in bijection with triples $(x,u,J)$ where $x,u\in W$ with $u^{-1}\le_R x$ and $J\subseteq \Pi\cap x\Pi$, where $\Pi$ denotes a fixed basis of the root system of $\mathfrak g$. In this section, we show that these subalgebras are also in bijection with transvals of the weak order.
 	
+	Let $S$ be the set of simple reflections of $W$, $T$ its set of reflections,
+	and $\ell$ the length function. For $w\in W$, let
+	$N(w):=\{t\in T : \ell (tw)<\ell (w)\}$ be the (left) inversion set of $w$. We use
+	the following classical facts~\cite[Prop.~3.1.3 and Sec.~1.3]{BjBr05}.
+	\begin{itemize}
+	\item[(N1)] $u\le_R v$ if and only if $N(u)\subseteq N(v)$.
+	\item[(N2)] If $l(uw)=l(u)+l(w)$, then $N(uw)=N(u)\sqcup uN(w)u^{-1}$.
+	\item[(N3)] For $s\in S$, we have $l(ws)<l(w)$ if and only if
+	$wsw^{-1}\in N(w)$, since $(wsw^{-1})w=ws$.
+	\end{itemize}
+	In particular, the upper covers of $u$ are the elements $ur$ with
+	$l(ur)>l(u)$, and $N(ur)=N(u)\sqcup\{uru^{-1}\}$. Dually, the lower covers of
+	$v$ are the elements $vs$ with $l(vs)<l(v)$, and
+	$N(vs)=N(v)\setminus \{vsv^{-1}\}$.
 	
 	\begin{defi}
-		Let $w\in W$. $(r,s)\in S^2$ is a decoil of $w$ if $wr=sw$ and $l(sw)<l(w)$. We write $\Dec(w)$ the set of decoils of $w$.
+		Let $w\in W$. $s\in S$ is a decoil if $sw\lessdot w$ in $(W,\le_R)$. We write $\Dec(w)$ the set of decoils of $w$.
 	\end{defi}
 	\begin{defi}
-		Let $u,v \in W$ such that $u\le_Rv$. We define $\AD(u,v)$ as the set containing all $(r,s)\in S^2$ such that $r$ is an ascent of $u$ and $s$ a descent of $v$ corresponding to the same reflection, \emph{i.e.} $u\le_Rur$, $vs\le v$ and $uru^{-1}=vsv^{-1}$.
+		Let $u,v \in W$ such that $u\le_Rv$. $\AD(u,v)$ is the set containing all $t\in T$ such that $u\le_Rtu\le_Rv$ and $u\le_R tv\le_R v$.
 	\end{defi}
 	
-	\begin{prop}
-		Let $u,v\in W$ such that $u\le_R v$. Elements of $K_{[u,v]}$ are in bijection with elements of $\AD(u,v)$. More precisely, we have $(r,s) \in \AD(u,v)$ if and only if $ur\in K_{[u,v]}$, and in this case $\kappa(ur)=vs$.
-		\label{pr:ascents_descents}
+	In the weak order $\L=(W,\le_R)$, we consider two different labellings of its cover relations. The first one is its canonical labelling by join-irreducible elements $$(x\lessdot y)\mapsto \joinlabel(x,y)=\min\{z\in \L :z\vee x=y\}.$$ The second one is the labelling of its cover relations by reflections $(x\lessdot y)\mapsto xy^{-1}$.
+	For all $u\le v$ in $\L$, $K^\L_{[u,v]}$ contains join-irreducibles which label both cover relations $u\lessdot a$ and $b\lessdot v$ where $a$ is an atom $a$ of $[u,v]$ and $b$ is a coatom of $[u,v]$.
+	Similarly, $\AD(u,v)$ contains reflections $t$ which label both $u\lessdot a$ and $b\lessdot v$, \emph{i.e.}, $ua^{-1}=vb^{-1}=t$. It is clear that $K^\L_{[u,v]}$ injects into $\AD(u,v)$, since the join-labelling refines the labelling by reflections: $\joinlabel(x,y)=j$ implies $xy^{-1}=j_*j^{-1}$. We prove that, in fact, $K^\L_{[u,v]}$ and $\AD(u,v)$ are in bijection.
+	\begin{prop}\label{pr:ascents_descents}
+	Let $[u,v]$ be an interval of the weak order $(W,\le_R)$. Elements of $K^\L_{[u,v]}$ are in bijection
+	with elements of $\AD(u,v)$. More precisely, we have $t\in \AD(u,v)$ if
+	and only if $\joinlabel(u,tu)=\joinlabel(tv,v)\in K_{[u,v]}$, and $\kappa_{[u,v]}(ur)=vs$.
 	\end{prop}
+	\begin{proof}
+	Assume that $t\in\AD(u,v)$. We have $N(tu)=N(u)\sqcup\{t\}$ and $N(tv)=N(v)\setminus\{t\}$. Since $tv$ and $tu$ are not comparable and $u\lessdot tu$, we have $tv\wedge tu=u$. Since $v\wedge tu=tu$, $tv$ is maximal with this property, so $\kappa_{[u,v]}(tu)=tv$, and so $\joinlabel(u,tu)\in K^\L_{[u,v]}$.
+	
+	Conversely, assume that $\joinlabel(u,ur)\in K^\L_{[u,v]}$. Then $\kappa_{[u,v]}(ur)=vs$ for
+	some descent $s$ of $v$. We have $N(ur)=N(u)\sqcup \{uru^{-1}\}$ and $N(vs)=N(v)\setminus\{vsv^{-1}\}$. Since $N(ur)\subset N(v)$, $N(u)\subset N(vs)$, and $N(ur)\not \subset N(vs)$, we have $uru^{-1}=vsv^{-1}$, \emph{i.e.}, $(r,s)\in\AD(u,v)$.
+	\end{proof}
+	
 	\begin{prop}
 		Transvals of $(W,\le_R)$  are in bijection with triples $(x,y,K)$ where $x\le_Ry$ and $K$ is a subset of $\Dec(x)$.
 	\end{prop}
 	\begin{proof}
-		By Propositions (\ref{cor:bijection_transvals}) and (\ref{pr:ascents_descents}), transvals of $(W,\le_R)$ are in bijection with triples $(u,v,J)$ where $u\le_R v$ and $J$ is a subset of $\AD(u,v)$. We show that the map $(u,v)\mapsto (v^{-1}u,v^{-1})$ is a bijection between intervals of the right weak order, and that we have $\AD(u,v)=\Dec(v^{-1}u)$ for $u\le_Rv$. We have $u\le_Rv$ if and only $u$ is a prefix of $v$, which is equivalent to $u^{-1}v$ being a suffix of $v$, \emph{i.e.} $u^{-1}v\le_Lv$. By taking inverses, we get $v^{-1}u\le_Rv^{-1}$. Let $(r,s)\in \AD(u,v)$. Since $s$ is a descent of $v$, it is also a descent of $u^{-1}v$ 
-	\end{proof}
+By Corollary~\ref{cor:bijection_transvals} and
+Proposition~\ref{pr:ascents_descents}, transvals of $(W,\le_R)$ are in
+bijection with triples $(u,v,J)$ where $u\le_R v$ and
+$J\subseteq\AD(u,v)$. 
+Let $x=v^{-1}u$ and $y=v^{-1}$, we have $$\ell(u)+\ell(u^{-1}v)=\ell(v)\iff \ell(x)+\ell(x^{-1}y)=\ell(y).$$
+Hence, we have $u\le_R v$ if and only if $x\le_R y$. We show that when $u\le_R v$ (or equivalently $x\le_R y$), $t\mapsto v^{-1}tv$ is a bijection from $\AD(u,v)$, to $\Dec(x)$.
+
+
+\end{proof}
+
+\begin{cor}
+Transvals of $(W,\le_R)$ are in bijection with homogeneous right coideal
+subalgebras of $U_q(\mathfrak g)$.
+\end{cor}
+\begin{proof}
+We match the triples of the previous proposition with those
+of~\cite{HeKo12}. 
+We have $s\in\Dec(x)$ if and only if $x^{-1}\alpha_s=-\alpha_r$, where $r=x^{-1}sx\in S$. Letting $x':=w_0x$ and $s':=w_0sw_0$, this is equivalent to $x'^{-1}\alpha_{s'}=\alpha_r$, that
+is, to $\alpha_{s'}\in\Pi\cap x'\Pi$.
+Therefore $(x,y,K)\mapsto\left(w_0x,\ y^{-1}w_0,\
+\{\alpha_{w_0sw_0}:s\in K\}\right)$ is a bijection from the triples of
+the previous proposition to the triples $(x',u',J)$ with
+$u'^{-1}\le_R x'$ and $J\subseteq\Pi\cap x'\Pi$.
+\end{proof}
 	
      \begin{table}[H]
 			\centering
