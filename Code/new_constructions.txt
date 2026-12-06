@@ -70,6 +70,10 @@ def InjTransvals_Graph(G):
 
 
 # for Tamari, gives the same number of elements as the surjective / injective closure (Fibo_{2n})
+#  --> binary trees (or permutations avoiding 231) which avoid 1432
+#  (the surjective closure give binary trees avoiding 3124)
+# (other patterns 1234 or 3214 do not give a lattice)
+# (the pattern 1423 gives a lattice which is only join-semidistributive)
 # put in parallel with the fact that spine intervals are in bijection with intervals [x, y] such that popup(x) >= y
 
 def left_closure(G):
