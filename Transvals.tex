@@ -31,7 +31,7 @@
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\Q}{\mathbb Q}
 \newcommand{\R}{\mathbb R}
-\newcommand{\K}{\mathbb K}
+\newcommand{\K}{\mathbf K}
 \newcommand{\Ss}{\mathfrak S}
 \newcommand{\Tam}{\mathbf{Tam}}
 \newcommand{\dps}{\displaystyle}
@@ -321,6 +321,14 @@ We have seen in Lemma~\ref{lem:conuclear} that in a nuclear interval $[x,y]$, we
 	\end{cor}
 	
 	Corollary~\ref{cor:bijection_transvals} is useful for enumeration purposes, as $|\Trv(\L)|=\sum_{x\le y}2^{|K^\L_{[x,y]}|}$. Other methods for enumerating transvals will be discussed in Section~\ref{sec:trv_cjr}.
+	
+	\begin{figure}[h]
+	\centering
+	\includegraphics[width=0.4\linewidth]{figures/semidistributive_transval}
+	\caption{$K_{[0,15]}^\L=\{1,2\}$, $K_{[3,15]}^\L=\{1,2,7\}$, $K_{[4,14]}^\L=\emptyset$.}
+	\label{fig:semidistributiveinterval}
+	\end{figure}
+	
 
 	\begin{prop}
 		Let $[x,y]$ be an interval of $\L$. $(y,x)$ is a transval of $\L$ if and only if $[x,y]$ is a nuclear interval.
@@ -442,15 +450,15 @@ We have seen in Lemma~\ref{lem:conuclear} that in a nuclear interval $[x,y]$, we
 \ludovic{Should face transvals be named transfaces ? If so, should faces become interfaces ?? Meh.}
 
 \begin{prop}
-     $\Fac_\L$ is a sublattice of $\Trf_\L$, and $\Int_\L$ is a sublattice of $\Trv_\L$.
+     $\Fac(\L)$ is a sublattice of $\Trf(\L)$, and $\Int(\L)$ is a sublattice of $\Trv(\L)$.
 \end{prop}
 \begin{proof}
-    We only prove that intervals of $\L$ have the same join in $\Int_\L$ and in $\Trv_\L$, since the statement for the meet is equivalent by duality. By Proposition~\ref{prop:transvals_join_meet}, the join of two transvals $(a_1,b_1)$ and $(a_2,b_2)$ is given by $(a_1\vee a_2, c)$ where $c=\min \left\{ y \geq b_1 \vee b_2 : (a_1 \vee a_2,y) \text{ is a transval} \right\}$. If $(a_1,b_1)$ and $(a_2,b_2)$  are intervals, we have $(a_1\vee a_2, c)=(a_1\vee a_2,b_1\vee b_2)$ which is the same as their join in $\Int_\L$.
+    We only prove that intervals of $\L$ have the same join in $\Int(\L)$ and in $\Trv(\L)$, since the statement for the meet is equivalent by duality. By Proposition~\ref{prop:transvals_join_meet}, the join of two transvals $(a_1,b_1)$ and $(a_2,b_2)$ is given by $(a_1\vee a_2, c)$ where $c=\min \left\{ y \geq b_1 \vee b_2 : (a_1 \vee a_2,y) \text{ is a transval} \right\}$. If $(a_1,b_1)$ and $(a_2,b_2)$  are intervals, we have $(a_1\vee a_2, c)=(a_1\vee a_2,b_1\vee b_2)$ which is the same as their join in $\Int(\L)$.
  \end{proof}
-However, $\Fac_\L$ is not a sublattice of $\Int_\L$, and $\Trf_\L$ is not a sublattice of $\Trv_\L$.  $\Trf_\L$ contains another sublattice isomorphic to $\Fac_\L$, consisting of pairs $(y,x)$ such that $[x,y]\in \Fac_\L$.
+However, $\Fac(\L)$ is not a sublattice of $\Int(\L)$, and $\Trf(\L)$ is not a sublattice of $\Trv(\L)$.  $\Trf(\L)$ contains another sublattice isomorphic to $\Fac(\L)$, consisting of pairs $(y,x)$ such that $[x,y]\in \Fac(\L)$.
 
 \begin{prop}
-Join-irreducible elements of $\Int_\L$, $\Trv_\L$, $\Fac_\L$, and $\Trf_\L$ are respectively the elements of the form:
+Join-irreducible elements of $\Int(\L)$, $\Trv(\L)$, $\Fac(\L)$, and $\Trf(\L)$ are respectively the elements of the form:
 \begin{itemize}
 \item $(0,j)$ and $(j,j)$;
 \item $(0,j)$ and $(j,j_*)$;
@@ -459,7 +467,7 @@ Join-irreducible elements of $\Int_\L$, $\Trv_\L$, $\Fac_\L$, and $\Trf_\L$ are 
 \end{itemize}
 where $0$ is the minimal element of $\L$, and $j\in \JIrr(\L)$.
 
-Meet-irreducible elements of $\Int_\L$, $\Trv_\L$, $\Fac_\L$, and $\Trf_\L$ are respectively:
+Meet-irreducible elements of $\Int(\L)$, $\Trv(\L)$, $\Fac(\L)$, and $\Trf(\L)$ are respectively:
 \begin{itemize}
 \item $(m,1)$ and $(m,m)$;
 \item $(m,1)$ and $(m^*,m)$;
@@ -473,7 +481,7 @@ where $1$ is the maximal element of $\L$, and $m\in \MIrr(\L)$.
 \end{proof}
 
 \begin{prop}
-   The $\kappa$ maps of $\Int_\L$, $\Trv_\L$, $\Fac_\L$, and $\Trf_\L$ are respectively given by:
+   The $\kappa$ maps of $\Int(\L)$, $\Trv(\L)$, $\Fac(\L)$, and $\Trf(\L)$ are respectively given by:
 	\begin{itemize}
 	\item $(0,j)\mapsto (m,m)$ and $(j,j)\mapsto (m,1)$;
 	\item $(0,j)\mapsto(m^*, m)$ and $(j,j_*)\mapsto(m, 1)$;
@@ -488,11 +496,11 @@ where $1$ is the maximal element of $\L$, and $m\in \MIrr(\L)$.
 
 \subsection{Cover relations}
 
-Cover relations of $\Fac_\L$ are of the form $(x,y_1)\lessdot (x,y_2)$ (with $y_1\lessdot y_2$ in $\L$) or $(x_1,y)\lessdot (x_2,y)$ (with $x_1\lessdot x_2$ in $\L$) .
+Cover relations of $\Fac(\L)$ are of the form $(x,y_1)\lessdot (x,y_2)$ (with $y_1\lessdot y_2$ in $\L$) or $(x_1,y)\lessdot (x_2,y)$ (with $x_1\lessdot x_2$ in $\L$) .
 
-Cover relations of $\Trv_\L$ are also of the form $(x,y_1)\lessdot (x,y_2)$ or $(x_1,y)\lessdot (x_2,y)$. This comes from the fact that for all $(a,b)\le (c,d)\in \Trv_\L$, we have $a_*\le b\le d$ and $a\le c\le d^*$, hence $(a,d)$ is a transval of $\L$ with $(a,b)\le (a,d)\le (c,d)$.
+Cover relations of $\Trv(\L)$ are also of the form $(x,y_1)\lessdot (x,y_2)$ or $(x_1,y)\lessdot (x_2,y)$. This comes from the fact that for all $(a,b)\le (c,d)\in \Trv(\L)$, we have $a_*\le b\le d$ and $a\le c\le d^*$, hence $(a,d)$ is a transval of $\L$ with $(a,b)\le (a,d)\le (c,d)$.
 
-However, cover relations of $\Trf_\L$ are not always of this form (there is a counterexample for $\Tam_3$).
+However, cover relations of $\Trf(\L)$ are not always of this form (there is a counterexample for $\Tam_3$).
 \subsection{Irreducibles graph}
 
 Let $(\Sha, \rightarrow)$ be the two-acyclic factorization system such that $\L \cong \Pairs(\rightarrow)$.
@@ -510,10 +518,10 @@ Let $(\Sha, \rightarrow)$ be the two-acyclic factorization system such that $\L 
 
 \begin{prop} We have the following isomorphisms:
 \begin{itemize}
-   \item $\Int_\L\cong \Pairs(\rightarrow_{\IntGraph})$.
-   \item $\Fac_\L\cong \Pairs(\rightarrow_{\FacGraph})$.
-   \item $\Trv_\L\cong \Pairs(\rightarrow_{\TrvGraph})$.
-   \item $\Trf_\L\cong \Pairs(\rightarrow_{\TrfGraph})$.
+   \item $\Int(\L)\cong \Pairs(\rightarrow_{\IntGraph})$.
+   \item $\Fac(\L)\cong \Pairs(\rightarrow_{\FacGraph})$.
+   \item $\Trv(\L)\cong \Pairs(\rightarrow_{\TrvGraph})$.
+   \item $\Trf(\L)\cong \Pairs(\rightarrow_{\TrfGraph})$.
 \end{itemize}
 \end{prop}
 
@@ -529,201 +537,53 @@ If $\L$ is trim, which is the case if and only if $\L$ is extremal~\cite[Thm. 1.
   Let $\L$ be a finite semidistributive extremal lattice, and let $\SpinePos$ be the poset obtained as the transitive closure of $\rightarrow_\L$. We have $\Spine(\L)\cong \IdL(\SpinePos)$.
 \end{prop}
 \begin{proof}
-   Elements of $\Spine(\L)$ correspond to pairs $(X,Y)\in \Pairs(\rightarrow_\L)$ such that $X\cup Y= \JIrr(\L)$, since chains of maximal length in $\L$ have length $|\JIrr(\L)|$ and $(X,Y)$ belongs to chains of length at most $|X|+|Y|$. For all $(X,Y)\in \Pairs(\rightarrow_\L)$, we have $X\cup Y=\JIrr(\L)$ if and only if $x\rightarrow _\L y$ and $x\in X$ imply $y\in X$, which is the case if and only $X$ is a lower set of $\SpinePos$.
+   Elements of $\Spine(\L)$ correspond to pairs $(X,Y)\in \Pairs(\rightarrow\L\L)$ such that $X\cup Y= \JIrr(\L)$, since chains of maximal length in $\L$ have length $|\JIrr(\L)|$ and $(X,Y)$ belongs to chains of length at most $|X|+|Y|$. For all $(X,Y)\in \Pairs(\rightarrow_\L)$, we have $X\cup Y=\JIrr(\L)$ if and only if $x\rightarrow _\L y$ and $x\in X$ imply $y\in X$, which is the case if and only $X$ is a lower set of $\SpinePos$.
 \end{proof}
 
 \begin{prop}\label{prop:transvals_spine}
 Let $\L$ be a finite semidistributive extremal lattice. We have
    \begin{itemize}
-   \item $\Spine(\Int_\L)=\Int_{\Spine(\L)}$;
-   \item $\Spine(\Trv_\L)=\Trv_{\Spine(\L)}$;
-   \item $\Spine(\Fac_\L)=\Fac_{\Spine(\L)}$;
-   \item $\Spine(\Trf_\L)=\Trf_{\Spine(\L)}$.
+   \item $\Spine(\Int(\L))=\Int_{\Spine(\L)}$;
+   \item $\Spine(\Trv(\L))=\Trv_{\Spine(\L)}$;
+   \item $\Spine(\Fac(\L))=\Fac_{\Spine(\L)}$;
+   \item $\Spine(\Trf(\L))=\Trf_{\Spine(\L)}$.
    \end{itemize}
 \end{prop}
 \begin{proof}
 Direct proof or corollary of the description of TAFS.
 \end{proof}
 
-\section{Spine intervals and spine transvals}
-\ludovic{Generalize these constructions for any sublattice, and for non necessarily extremal lattices ? Maybe it is better to leave these generalizations in perspectives}
+\section{Congruence-uniformity}
 
-\begin{defi}
-A \defn{spine interval} of a trim lattice $\L$ is an interval $[x,y]$ intersecting its spine, \emph{i.e.}, there exists $x\le z\le y$ such that $z\in \Spine(\L)$.
-\end{defi}
+For a poset $P$ and $A\subset P$, The doubling of $\Pos$ by $A$ is $P[A]:=(P\ssm A)\sqcup(A\times\{0,1\})$, ordered by
+\begin{itemize}
+\item $n\le m$ if and only if $n\le m$ in $P$, for $n,m\in P\ssm A$;
+\item $n\le (a,i)$ if and only if $n\le a$, and $(a,i)\le n$ if and only if $a\le n$;
+\item $(a,i)\le(b,j)$ if and only if $a\le b$ and $i\le j$.
+\end{itemize}
+If $P$ is a lattice and $A$ is an interval (or any convex subset in general), then so is $P[A]$, and the projection $P[A]\to P$ is a surjective lattice homomorphism. A finite lattice is congruence-uniform if and only if it is obtained from the one-element lattice by a sequence of interval doublings~\cite{Day92}. Congruence-uniform lattices are semidistributive.
 
-\begin{defi}
-   A \defn{spine transval} of a semidistributive and extremal lattice $\L$ is a transval $(a,b)$ such that there exists a face $[c,d]$ of $\L$ such that $[a\wedge b,a]\le [c,d]\le [b,a\vee b]$ and $[c,d]\subset \Spine(\L)$.
-\end{defi}
-It is clear from this definition that a spine transval is an interval if and only if it is a spine interval. Notice that by Proposition~\ref{prop:transvals_spine}, the lattice of faces of $\Spine(\L)$ is equal to the spine of $\Fac_\L$.
+Throughout this section, $\L$ is a finite lattice, $I=[a,b]$ is an interval of $\L$, $\K:=\L[I]$, and both $\L$ and $\K$ are congruence-uniform.
 
-\begin{defi}
-   A \defn{spine face} is a spine interval which is a also a face. A \defn{spine face transval} is a spine transval which is a face transval.
-\end{defi}
-
-The faces intersecting the spine of such lattices does not always form a semidistributive lattice (consider for example $\mathbf{Camb}_{s_2s_1s_3}$, $\mathbf{Jura}_{132}$, or the Hochschild lattice $\mathbf{Tr}_3$).
-This leads us to the following stricter definition.
-
-\begin{defi}
-   A strong spine face (resp. strong spine face transval) is a spine face (resp. spine face transval) $(x,y)$ such that for all $z\in \Spine(\L)$, the join and meet in the lattice of faces (resp. face transvals) $(x,y)\vee (z,z)$ and $(x,y)\wedge (z,z)$ are also spine faces (resp. spine face transvals).
-\end{defi}
-
-In the Tamari lattice, all spine faces are strong, and they form a lattice which is isomorphic to the lattice of nested topologies.
-
-\begin{prop}
-   Spine intervals and spine transvals of a finite semidistributive and extremal lattice $\L$ form a lattice with the same properties; more precisely:
-   \begin{itemize}
-   \item Spine intervals form a sublattice of $\Int_\L$;
-   \item Spine transvals form a sublattice of $\Trv_\L$.
-   \end{itemize}
-\end{prop}
-\begin{proof}
-  Let $[x_1,y_1]$ and $[x_2,y_2]$ be spine intervals of $\L$, and let $z_1,z_2\in \Spine(\L)$ such that $x_1\le z_1\le y_1$ and $x_2\le z_2\le y_2$. Since $\Spine(\L) $ is a sublattice of $\L$, $z_1\vee z_2$ and $z_1\wedge z_2$ are in $\Spine(\L)$. We have $x_1\vee x_2\le z_1 \vee z_2 \le y_1\vee y_2$ and $x_1\wedge x_2\le z_1 \wedge z_2 \le y_1\wedge y_2$, thus $[x_1\vee x_2,y_1\vee y_2]$ and $[x_1\wedge x_2,y_1\wedge y_2]$ are spine intervals of $\L$.
-  %TODO complete the proof
-\end{proof}
-
-
-Spine intervals of a semidistributive and extremal lattice $\Pairs(\rightarrow)$ form (conjecturally) a lattice  $\Pairs(\rightarrow_{\SpIntGraph})$, where $\SpIntGraph(\Sha)$ is the set of pairs $(x,k)$ with $x\in \Sha$ and $k\in \{0,1\}$, endowed with the binary relation where $(x, 0)\rightarrow_\SpIntGraph(y,0)$ and $(x, 1)\rightarrow_{\SpIntGraph}(y,1)$ if $x\rightarrow y$, and $(x, 0)\rightarrow_{\SpIntGraph}(y,1)$ if $x\le y$ in $\SpinePos$, the transitive closure of $\rightarrow$.
-%Spine intervals of Tamari seem to coincide with infinitely modern intervals, which are counted by the same sequence as ternary trees~\cite{Rogn18}.
-
-
-We define $\SpTrvGraph(\Sha)$ as the set of pairs $(x,k)$ with $x\in \Sha$ and $k\in \{0,1\}$, endowed with the binary relation where $(x, 0)\rightarrow_\SpTrvGraph(y,0)$ and $(x, 1)\rightarrow_\SpTrvGraph(y,1)$ if $x\rightarrow y$, and $(x, 0)\rightarrow_\SpTrvGraph(y,1)$ if $x< y$ in $\SpinePos$.
-
-\subsection{Spine transvals of the Tamari lattice}
-
-\ludovic{Spine intervals in the Tamari lattices are the infinitely modern intervals of Baptiste. I found another family of intervals counted by the same sequence, by taking MOP of the Galois graph of $\Int_{\Tam_n}$ and adding edges $(x,1)\rightarrow (y,0)$ whenever $(x,y)$ is not surjective in $\JIrrGraph(\Tam_n)$ (See section "Meet-closure of faces")}
-
- Binary trees with $n$ nodes are labelled by $1,\dots,n$ in in-order. For a
-binary tree $T$ and nodes $u\neq v$, we write $u\lhd_T v$ if $u$ is a
-descendant of $v$. 
-We set
-$$\operatorname{Dec}(T):=\{(u,v): u\lhd_T v,\ u>v\},\qquad \operatorname{Inc}(T):=\{(u,v): u\lhd_T v,\ u<v\}.$$
-Thus $(u,v)\in\operatorname{Dec}(T)$ if and only if $u$ lies in the right
-subtree of $v$. For $S,T\in \Tam_n$, we have $S\le T$ if and only if
-$\operatorname{Dec}(S)\subseteq\operatorname{Dec}(T)$, if and only if
-$\operatorname{Inc}(T)\subseteq\operatorname{Inc}(S)$. The interval-poset of
-$[S,T]$ is $P_{[S,T]}:=\operatorname{Dec}(S)\cup\operatorname{Inc}(T)$, and a
-tree $Z$ lies in $[S,T]$ if and only if all relations of $P_{[S,T]}$ hold in
-$Z$. A binary tree $T\in \Tam_n$ lies in the spine of $\Tam_n$ if and only if it is a path, \emph{i.e.}, $\lhd_T $ is a total order on $\{1,\dots ,n\}$, and there are $2^{n-1}$ of these trees.
-
-In~\cite{Rogn18}, the author introduced the infinitely modern intervals of the Tamari lattice. We use the following characterization of these intervals. Let $\operatorname{ir}(P)$ be the smallest $k$ with
-$k\lhd k+1$ in $P$ (or $n$ if there is none), and $\operatorname{dr}(P)$
-the largest $i$ with $i\lhd i-1$ in $P$ (or $1$ if there is none). 
-\begin{prop}[{\cite[Proposition 5.3]{Rogn18}}]
-Let $P$ be an interval-poset of size $n$. Then $P$ is infinitely modern if and only if  $\operatorname{dr}(P ) \le \operatorname{ir}(P )$.
+\begin{prop}\label{pr:trv_doublings}
+\begin{itemize}
+\item Let $I_1:=\{[p,q]\in\Fac(\L): a\le p\le q\le b\}$. This is the interval $\bigl[[a,a],[b,b]\bigr]$ of $\Fac(\L)$, and
+\[
+\Fac(\K)\ \cong\ \Fac(\L)[I_1]\,[I_1\times\{1\}].
+\]
+\item Let $T_x:=\{(x,y)\in\Trv(\L): a\le x\le b,\ a\le y\}$ and $T_y:=\{(x,y)\in\Trv(\L): x\le b,\ a\le y\le b\}$. These are the intervals $[(a,a),(b,\Lmax)]$ and $[(\Lmin,a),(b,b)]$ of $\Trv(\L)$. Let $\widetilde T_y$ be the preimage of $T_y$ under the projection $\Trv(\L)[T_x]\to\Trv(\L)$, which is an interval. Then
+\[
+\Trv(\K)\ \cong\ \Trv(\L)[T_x]\,[\widetilde T_y].
+\]
+\end{itemize}
 \end{prop}
 
-For a tree $T\in \Tam_n$ and $1\le k<n$, the nodes $k$ and $k+1$ are always comparable:
-either $k+1\lhd_T k$ or $k\lhd_Z k+1$. Let
-$D(Z):=\{k: k+1\lhd_T k\}$ and $I(T):=\{k: k\lhd_T k+1\}$, so that
-$\{1,\dots,n-1\}=D(T)\sqcup I(T)$. 
-These two sets give respectively the positions of left and right leaves in $T$, \emph{i.e.}, its canopy. A binary tree $T$ is a path if and only if $D(T)=\{1,\dots,a-1\}$ for some $1\le a < n$, and we have $\operatorname{dr}(T)=\max D(T)$ and $\operatorname{ir}(T)=\min I(T)-1$.
+By induction on the doublings needed to build $\L$, we obtain the following result.
+\begin{cor}
+If $\L$ is a finite congruence-uniform lattice, then $\Int(\L)$, $\Fac(\L)$, $\Trv(\L)$ and $\Trf(\L)$ are congruence-uniform.
+\end{cor}
 
-\begin{prop}
-    An interval of the Tamari lattice is a spine interval if and only if it is infinitely modern.
-\end{prop}
-\begin{proof}
-($\Rightarrow$) Let $Z\in[S,T]$ be a path. We have $D(S)\subseteq D(Z)$ and $I(T)\subseteq I(Z)$ and $D(Z)=\{1,\dots,a-1\}$ for some $a$, hence $\max D(S)< a\le \min I(T)$.
-
-($\Leftarrow$) Assume that $[S,T]$ is infinitely modern, and let $a:=\max D(S)$, so that $a<\min I(T)$. Consider the
-chains
-$A:\ a+1\lhd a\lhd\dots\lhd 1 \qquad\text{and}\qquad B:\ a+1\lhd a+2\lhd\dots\lhd n .$
-
-Every linear order $\prec$ on $\{1,\dots,n\}$ containing $A$ and $B$ satisfies the axioms of Tamari interval-posets.
-
-\ludovic{construct a path $Z$ in $[S,T]$ containing $A$ and $B$}
-\end{proof}
-
-	\begin{table}[H]
-		\centering
-		\begin{tabular}{cccccccccccc}
-		\toprule
-		   $n$ & $1$& $2$ &$3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & $10$ & $11$  \\ \midrule 
-		   $A007052$ & $1$ & $3$ & $10$ & $34$ & $116$ & $396$ & $1352$ & $4616$ &$15760$ & $53808$ & $183712$ \\ \midrule 
-			$A001764$ & $1$ & $3$ & $12$ & $55$ & $273$ & $1428$ & $7752$ & $43263$ & $246675$ & $1430715$ & $8414640$ \\ \midrule 
-			$A001353$ & $1$ & $4$ & $15$ & $56$ & $209$ & $780$ & $2911$ & $10864$ & $40545$ & $151316$ & $564719$ \\ \midrule 
-		    $A121545$ & $1$ & $4$ & $17$ & $81$ & $412$ & $2192$ & $12049$ & $67891$ & $390041$ & $2276176$ & $13455356$ \\  \bottomrule
-		\end{tabular}
-		\caption{\centering The number of spine faces, spine intervals, spine face transvals and spine transvals of $\Tam_n$.}
-	\end{table}
-	
-\section{Meet-closure of faces}
-Let $\L$ be a finite semidistributive lattice. For $a\le b$, the meet of
-all faces $[x,y]\ge[a,b]$ in $\Int(\L)$ is
-$\bigl[\bigwedge\{x\ge a: b\le\popup(x)\},\,b\bigr]$. Consequently, the
-meet-closure of the faces in $\Int(\L)$ is
-$$\{[a,b]: a=\textstyle\bigwedge\{x\ge a: b\le\popup(x)\}\}.$$
-In particular, the meet-closure of faces contains intervals $[a,b]$ with $b\le\popup(a)$, since such intervals can be obtained as $[a,b]=[a,\popup(a)]\wedge[b,b]$.
-
-\ludovic{A108447 is mentioned in \cite[Proposition 7.11]{BGPPST26}, interpretation ?}
-
-For $\L=\Tam_n$, all intervals $[a,b]$ in the meet-closure of $\Fac_\L$ in $\Int_\L$ verify $b\le\popup(a)$.
-The left edges of a binary tree $T$ form disjoint maximal left chains, which partition the set internal nodes.
-Let $C$ be such a chain, with nodes $c_1<\dots<c_k$ (so $c_k$ is its top node), and let $R_i$ be the right subtree of $c_i$. Replacing the left comb on $C$ by any binary tree $\beta$ on $c_1<\dots<c_k$, and plugging $R_i$ into the in-order slot between $c_i$ and $c_{i+1}$ (and $R_k$ after $c_k$), gives a new binary tree. Doing this for all chains simultaneously gives a map
-$$\Phi_T:\prod_{C}\Tam_{|C|}\longrightarrow\Tam_n .$$
-
-\begin{prop}
-\label{pr:left_chain_product}
-$\Phi_T$ is an isomorphism onto the interval $[T,\popup(T)]$. In particular $$|[T,\popup(T)]|=\prod_{C}\operatorname{Cat}(|C|),$$ 
-the product being over the maximal left chains of $T$.
-\end{prop}
-
-\begin{prop}
-The number of intervals $[S,T]$ of $\Tam_n$ with $T\le \popup(S)$ is
-$\frac{1}{2n+1}\binom{3n}{n}$.
-\end{prop}
-\begin{proof}
-By Proposition~\ref{pr:left_chain_product}, the number of such intervals is $\sum_T\prod_C\operatorname{Cat}(|C|)$. 
-Let $$F(z)=\sum_T z^{|T|}\prod_C\operatorname{Cat}(|C|).$$
-Decompose a nonempty tree $T$ along the maximal left chain $c_1<\dots<c_k$ of its root. The right subtrees $R_1,\dots,R_k$ are arbitrary, and the other maximal left chains of $T$ are those of the $R_i$. Hence
-$$F(z)=1+\sum_{k\ge1}\operatorname{Cat}(k)\,z^kF(z)^k=\mathcal C(zF(z)),$$
-where $\mathcal C(u)=\sum_{k\ge0}\operatorname{Cat}(k)u^k$ satisfies $\mathcal C(u)=1+u\,\mathcal C(u)^2$. Therefore $F=1+zF\cdot F^2=1+zF^3$, which is the generating function of ternary trees.
-\end{proof}
-
-	\begin{table}[H]
-		\centering
-		\begin{tabular}{cccccccccccc}
-		\toprule
-		   $n$ & $1$& $2$ &$3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & $10$ & $11$  \\ \midrule 
-			$A001764$ & $1$ & $3$ & $12$ & $55$ & $273$ & $1428$ & $7752$ & $43263$ & $246675$ & $1430715$ & $8414640$ \\ \midrule 
-		    $A108447$ & $1$ & $4$ & $20$ & $113$ & $688$ & $4404$ & $29219$ & $199140$ & $1385904$ & $9807820$ & $70364704$ \\  \bottomrule
-		\end{tabular}
-		\caption{\centering The size of the meet-closure of $\Fac_\L$ in $\Int_\L$, and the size of the meet-closure of $\Trf_\L$ in $\Trv_\L$, for $\L=\Tam_n$.}
-	\end{table}
-	
-
-	\begin{table}[H]
-		\centering
-		\begin{tabular}{cccccccccccc}
-		\toprule
-		   $n$ & $1$& $2$ &$3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & $10$ & $11$  \\ \midrule 
-		 & $1$ & $3$ & $15$ & $108$ & $1026$ & $12183$ & & & &  &  \\ \midrule 
-		 & $1$ & $4$ & $24$ & $201$ & $2185$ & $29348$ & & & &  &   \\  \bottomrule
-		\end{tabular}
-		\caption{\centering The size of the meet-closure of $\Fac_\L$ in $\Int_\L$, and the size of the meet-closure of $\Trf_\L$ in $\Trv_\L$, for $\L=(\Ss_n,\le_R)$.}
-	\end{table}
-
-
-
-
-\section{Essential transvals}
-
- \ludovic{There is a better construction of these lattices, which also work for extremal lattices. Clément Chenevière is writing a paper on the lattice of faces, using a construction he calls "splitting". Essential faces are then an intermediate step in this construction. Maybe we could just remove this section.}
-
-\begin{defi}
-    Let $\L$ be a finite semidistributive lattice, and let $S\subset \JIrr(\L)$. We define $\Pos_S(\L)$ as the coarsening of $\L$ obtained by keeping its cover relations labelled by elements of $S$. 
-\end{defi}
-
-	\begin{table}[H]
-		\centering
-		\begin{tabular}{cccccccccccc}
-		\toprule
-		   $n$ & $1$& $2$ &$3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & $10$ & $11$  \\ \midrule 
-		  $A002212$ & $1$ & $3$ & $10$ & $36$ & $137$ & $543$ & $2219$ & $9285$ &$39587$ & $171369$ & $751236$ \\ \midrule 
-		    $A005572$ & $1$ & $4$ & $17$ & $76$ & $354$ & $1704$ & $8421$ & $42508$ & $218318$ & $1137400$ & $5996938$ \\  \bottomrule
-		\end{tabular}
-		\caption{\centering The number of essential faces, and essential face transvals of $\Tam_n$.}
-	\end{table}
+The proof also gives $|\Fac(\K)|=|\Fac(\L)|+2|I_1|$ and $|\Trv(\K)|=|\Trv(\L)|+|T_x|+|T_y|+|T_x\cap T_y|$, with $T_x\cap T_y=\Trv(\L)\cap(I\times I)$.
 
 \section{Canonical join-representations}
 \label{sec:trv_cjr}
@@ -786,7 +646,7 @@ In a finite semidistributive lattice $\L$, canonical join-representations of ele
 %    %TODO find reverse bijection between set of labels and min-max sets
 %\end{proof}}
 
-\ludovic{These results follow easily from the description of $\JIrrGraph(\Int_\L)$, $\JIrrGraph(\Trv_\L)$... as cjr are independant set of the Galois graph. It is unclear how we can compute the cjr of a transval (x,y) from the cjr or cmr of x and y.}
+\ludovic{These results follow easily from the description of $\JIrrGraph(\Int(\L))$, $\JIrrGraph(\Trv(\L))$... as cjr are independant set of the Galois graph. It is unclear how we can compute the cjr of a transval (x,y) from the cjr or cmr of x and y.}
 
 \begin{prop}
    There is a bijection between intervals of $\L$ and triples $(X,m,M)$ where $X$ is a min-max set of $\JIrrGraph(\L)$, $m\subseteq\min(X) $, $M\subseteq \max(X)$, and $m\sqcup M=X$, the corresponding interval having canonical join-representations $$\bigvee_{j\in m} (0,j)\vee \bigvee_{j\in M} (j,j).$$
@@ -812,11 +672,11 @@ It seems that the corresponding transval is $(x,y)$ where $x=\bigvee m$ and $y=\
 
 \ludovic{Interval-closed sets = Convex sets. Maybe keep the name "interval-closed" to avoid confusion with convex topologies}
 
-If $G$ is a two-acyclic factorization system which is transitive, it can be seen as a poset, and the corresponding lattice is distributive. The min-max sets of $G$ are then in bijection with interval-closed subsets of $G$ seen as a poset. In~\cite{ELMSW24}, the authors generalized rowmotion to interval-closed subsets of posets. It would be interesting to generalize this further on min-max subsets of semidistributive lattices. They showed that interval-closed subsets are in bijection with pairs of disjoint antichains $(A,B)$ such that $B\subseteq \downarrow A$.
+If $G$ is a two-acyclic factorization system which is transitive, it can be seen as a poset, and the corresponding lattice is distributive. The min-max sets of $G$ are then in bijection with convex subsets of $G$ seen as a poset. In~\cite{ELMSW24}, the authors generalized rowmotion to convex subsets of posets (which they call interval-closed subsets). It would be interesting to generalize rowmotion further on min-max subsets of semidistributive lattices. 
 
-We define two different orders on the set of interval-closed subsets of a poset $\Pos$, and we prove that these orders are join-distributive lattices. Join-lattices can be represented by colored posets, generalizing the Birkhoff's representation theorem~\cite{HaNo18}.
+We define two different orders on the set of interval-closed subsets of a poset $\Pos$, and we prove that these orders are join-distributive lattices. Join-distributive lattices can be represented by colored posets, generalizing the Birkhoff's representation theorem~\cite{HaNo18}.
 
-The reverse inclusion of interval-closed subsets yields a join-distributive lattice whose corresponding colored poset is $$(\Pos\setminus \max(\Pos))\sqcup \overline{(\Pos\setminus \min(\Pos))},$$
+The reverse inclusion of convex subsets yields a join-distributive lattice whose corresponding colored poset is $$(\Pos\setminus \max(\Pos))\sqcup \overline{(\Pos\setminus \min(\Pos))},$$
 where elements of $\Pos$ which are neither maximal nor minimal give two distinct elements with the same color.
 
 \begin{figure}[H]
@@ -827,7 +687,7 @@ where elements of $\Pos$ which are neither maximal nor minimal give two distinct
 \label{fig:coloredposet1}
 \end{figure}
 
-
+In~\cite{ELMSW24}, the authors showed that convex subsets are in bijection with pairs of disjoint antichains $(A,B)$ such that $B\subseteq \downarrow A$.
 The order $(A_1,B_1)\le (A_2,B_2)\iff \downarrow A_1 \subseteq \downarrow A_2 \text{ and } \downarrow B_1 \subseteq \downarrow B_2 $ yields a join-distributive lattice whose corresponding colored poset contains elements and edges of $\Pos$, with cover relations given by $$x\lessdot y\lessdot z\in \Pos\implies \begin{cases}
 x\lessdot y \\ y\lessdot (x,y) \\ (x,y) \lessdot (y,z) 
 \end{cases}.$$
@@ -946,8 +806,8 @@ If $X$ is empty, $\treedown(X)$ is the empty binary tree. If not, $\treedown(X)$
 % pas intéressant, ne semble pas se généraliser aux transvalles
 %The lattice of intervals and the lattice of faces decompose into polytopes, whose numbers are :
 %	\begin{itemize}
-%	\item $\Fac_\L$ : $2^n$
-%	\item $\Int_\L$ : nombre d'intervalles synchrones (A000139)
+%	\item $\Fac(\L)$ : $2^n$
+%	\item $\Int(\L)$ : nombre d'intervalles synchrones (A000139)
 %	\end{itemize}
 %
 

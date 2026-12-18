@@ -1,0 +1,179 @@
+\section{Spine intervals and spine transvals}
+\ludovic{Generalize these constructions for any sublattice, and for non necessarily extremal lattices ? Maybe it is better to leave these generalizations in perspectives}
+
+\begin{defi}
+A \defn{spine interval} of a trim lattice $\L$ is an interval $[x,y]$ intersecting its spine, \emph{i.e.}, there exists $x\le z\le y$ such that $z\in \Spine(\L)$.
+\end{defi}
+
+\begin{defi}
+   A \defn{spine transval} of a semidistributive and extremal lattice $\L$ is a transval $(a,b)$ such that there exists a face $[c,d]$ of $\L$ such that $[a\wedge b,a]\le [c,d]\le [b,a\vee b]$ and $[c,d]\subset \Spine(\L)$.
+\end{defi}
+It is clear from this definition that a spine transval is an interval if and only if it is a spine interval. Notice that by Proposition~\ref{prop:transvals_spine}, the lattice of faces of $\Spine(\L)$ is equal to the spine of $\Fac_\L$.
+
+\begin{defi}
+   A \defn{spine face} is a spine interval which is a also a face. A \defn{spine face transval} is a spine transval which is a face transval.
+\end{defi}
+
+The faces intersecting the spine of such lattices does not always form a semidistributive lattice (consider for example $\mathbf{Camb}_{s_2s_1s_3}$, $\mathbf{Jura}_{132}$, or the Hochschild lattice $\mathbf{Tr}_3$).
+This leads us to the following stricter definition.
+
+\begin{defi}
+   A strong spine face (resp. strong spine face transval) is a spine face (resp. spine face transval) $(x,y)$ such that for all $z\in \Spine(\L)$, the join and meet in the lattice of faces (resp. face transvals) $(x,y)\vee (z,z)$ and $(x,y)\wedge (z,z)$ are also spine faces (resp. spine face transvals).
+\end{defi}
+
+In the Tamari lattice, all spine faces are strong, and they form a lattice which is isomorphic to the lattice of nested topologies.
+
+\begin{prop}
+   Spine intervals and spine transvals of a finite semidistributive and extremal lattice $\L$ form a lattice with the same properties; more precisely:
+   \begin{itemize}
+   \item Spine intervals form a sublattice of $\Int_\L$;
+   \item Spine transvals form a sublattice of $\Trv_\L$.
+   \end{itemize}
+\end{prop}
+\begin{proof}
+  Let $[x_1,y_1]$ and $[x_2,y_2]$ be spine intervals of $\L$, and let $z_1,z_2\in \Spine(\L)$ such that $x_1\le z_1\le y_1$ and $x_2\le z_2\le y_2$. Since $\Spine(\L) $ is a sublattice of $\L$, $z_1\vee z_2$ and $z_1\wedge z_2$ are in $\Spine(\L)$. We have $x_1\vee x_2\le z_1 \vee z_2 \le y_1\vee y_2$ and $x_1\wedge x_2\le z_1 \wedge z_2 \le y_1\wedge y_2$, thus $[x_1\vee x_2,y_1\vee y_2]$ and $[x_1\wedge x_2,y_1\wedge y_2]$ are spine intervals of $\L$.
+  %TODO complete the proof
+\end{proof}
+
+
+Spine intervals of a semidistributive and extremal lattice $\Pairs(\rightarrow)$ form (conjecturally) a lattice  $\Pairs(\rightarrow_{\SpIntGraph})$, where $\SpIntGraph(\Sha)$ is the set of pairs $(x,k)$ with $x\in \Sha$ and $k\in \{0,1\}$, endowed with the binary relation where $(x, 0)\rightarrow_\SpIntGraph(y,0)$ and $(x, 1)\rightarrow_{\SpIntGraph}(y,1)$ if $x\rightarrow y$, and $(x, 0)\rightarrow_{\SpIntGraph}(y,1)$ if $x\le y$ in $\SpinePos$, the transitive closure of $\rightarrow$.
+%Spine intervals of Tamari seem to coincide with infinitely modern intervals, which are counted by the same sequence as ternary trees~\cite{Rogn18}.
+
+
+We define $\SpTrvGraph(\Sha)$ as the set of pairs $(x,k)$ with $x\in \Sha$ and $k\in \{0,1\}$, endowed with the binary relation where $(x, 0)\rightarrow_\SpTrvGraph(y,0)$ and $(x, 1)\rightarrow_\SpTrvGraph(y,1)$ if $x\rightarrow y$, and $(x, 0)\rightarrow_\SpTrvGraph(y,1)$ if $x< y$ in $\SpinePos$.
+
+\subsection{Spine transvals of the Tamari lattice}
+
+\ludovic{Spine intervals in the Tamari lattices are the infinitely modern intervals of Baptiste. I found another family of intervals counted by the same sequence, by taking MOP of the Galois graph of $\Int_{\Tam_n}$ and adding edges $(x,1)\rightarrow (y,0)$ whenever $(x,y)$ is not surjective in $\JIrrGraph(\Tam_n)$ (See section "Meet-closure of faces")}
+
+ Binary trees with $n$ nodes are labelled by $1,\dots,n$ in in-order. For a
+binary tree $T$ and nodes $u\neq v$, we write $u\lhd_T v$ if $u$ is a
+descendant of $v$. 
+We set
+$$\operatorname{Dec}(T):=\{(u,v): u\lhd_T v,\ u>v\},\qquad \operatorname{Inc}(T):=\{(u,v): u\lhd_T v,\ u<v\}.$$
+Thus $(u,v)\in\operatorname{Dec}(T)$ if and only if $u$ lies in the right
+subtree of $v$. For $S,T\in \Tam_n$, we have $S\le T$ if and only if
+$\operatorname{Dec}(S)\subseteq\operatorname{Dec}(T)$, if and only if
+$\operatorname{Inc}(T)\subseteq\operatorname{Inc}(S)$. The interval-poset of
+$[S,T]$ is $P_{[S,T]}:=\operatorname{Dec}(S)\cup\operatorname{Inc}(T)$, and a
+tree $Z$ lies in $[S,T]$ if and only if all relations of $P_{[S,T]}$ hold in
+$Z$. A binary tree $T\in \Tam_n$ lies in the spine of $\Tam_n$ if and only if it is a path, \emph{i.e.}, $\lhd_T $ is a total order on $\{1,\dots ,n\}$, and there are $2^{n-1}$ of these trees.
+
+In~\cite{Rogn18}, the author introduced the infinitely modern intervals of the Tamari lattice. We use the following characterization of these intervals. Let $\operatorname{ir}(P)$ be the smallest $k$ with
+$k\lhd k+1$ in $P$ (or $n$ if there is none), and $\operatorname{dr}(P)$
+the largest $i$ with $i\lhd i-1$ in $P$ (or $1$ if there is none). 
+\begin{prop}[{\cite[Proposition 5.3]{Rogn18}}]
+Let $P$ be an interval-poset of size $n$. Then $P$ is infinitely modern if and only if  $\operatorname{dr}(P ) \le \operatorname{ir}(P )$.
+\end{prop}
+
+For a tree $T\in \Tam_n$ and $1\le k<n$, the nodes $k$ and $k+1$ are always comparable:
+either $k+1\lhd_T k$ or $k\lhd_Z k+1$. Let
+$D(Z):=\{k: k+1\lhd_T k\}$ and $I(T):=\{k: k\lhd_T k+1\}$, so that
+$\{1,\dots,n-1\}=D(T)\sqcup I(T)$. 
+These two sets give respectively the positions of left and right leaves in $T$, \emph{i.e.}, its canopy. A binary tree $T$ is a path if and only if $D(T)=\{1,\dots,a-1\}$ for some $1\le a < n$, and we have $\operatorname{dr}(T)=\max D(T)$ and $\operatorname{ir}(T)=\min I(T)-1$.
+
+\begin{prop}
+    An interval of the Tamari lattice is a spine interval if and only if it is infinitely modern.
+\end{prop}
+\begin{proof}
+($\Rightarrow$) Let $Z\in[S,T]$ be a path. We have $D(S)\subseteq D(Z)$ and $I(T)\subseteq I(Z)$ and $D(Z)=\{1,\dots,a-1\}$ for some $a$, hence $\max D(S)< a\le \min I(T)$.
+
+($\Leftarrow$) Assume that $[S,T]$ is infinitely modern, and let $a:=\max D(S)$, so that $a<\min I(T)$. Consider the
+chains
+$A:\ a+1\lhd a\lhd\dots\lhd 1 \qquad\text{and}\qquad B:\ a+1\lhd a+2\lhd\dots\lhd n .$
+
+Every linear order $\prec$ on $\{1,\dots,n\}$ containing $A$ and $B$ satisfies the axioms of Tamari interval-posets.
+
+\ludovic{construct a path $Z$ in $[S,T]$ containing $A$ and $B$}
+\end{proof}
+
+	\begin{table}[H]
+		\centering
+		\begin{tabular}{cccccccccccc}
+		\toprule
+		   $n$ & $1$& $2$ &$3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & $10$ & $11$  \\ \midrule 
+		   $A007052$ & $1$ & $3$ & $10$ & $34$ & $116$ & $396$ & $1352$ & $4616$ &$15760$ & $53808$ & $183712$ \\ \midrule 
+			$A001764$ & $1$ & $3$ & $12$ & $55$ & $273$ & $1428$ & $7752$ & $43263$ & $246675$ & $1430715$ & $8414640$ \\ \midrule 
+			$A001353$ & $1$ & $4$ & $15$ & $56$ & $209$ & $780$ & $2911$ & $10864$ & $40545$ & $151316$ & $564719$ \\ \midrule 
+		    $A121545$ & $1$ & $4$ & $17$ & $81$ & $412$ & $2192$ & $12049$ & $67891$ & $390041$ & $2276176$ & $13455356$ \\  \bottomrule
+		\end{tabular}
+		\caption{\centering The number of spine faces, spine intervals, spine face transvals and spine transvals of $\Tam_n$.}
+	\end{table}
+	
+\section{Meet-closure of faces}
+Let $\L$ be a finite semidistributive lattice. For $a\le b$, the meet of
+all faces $[x,y]\ge[a,b]$ in $\Int(\L)$ is
+$\bigl[\bigwedge\{x\ge a: b\le\popup(x)\},\,b\bigr]$. Consequently, the
+meet-closure of the faces in $\Int(\L)$ is
+$$\{[a,b]: a=\textstyle\bigwedge\{x\ge a: b\le\popup(x)\}\}.$$
+In particular, the meet-closure of faces contains intervals $[a,b]$ with $b\le\popup(a)$, since such intervals can be obtained as $[a,b]=[a,\popup(a)]\wedge[b,b]$.
+
+\ludovic{A108447 is mentioned in \cite[Proposition 7.11]{BGPPST26}, interpretation ?}
+
+For $\L=\Tam_n$, all intervals $[a,b]$ in the meet-closure of $\Fac_\L$ in $\Int_\L$ verify $b\le\popup(a)$.
+The left edges of a binary tree $T$ form disjoint maximal left chains, which partition the set internal nodes.
+Let $C$ be such a chain, with nodes $c_1<\dots<c_k$ (so $c_k$ is its top node), and let $R_i$ be the right subtree of $c_i$. Replacing the left comb on $C$ by any binary tree $\beta$ on $c_1<\dots<c_k$, and plugging $R_i$ into the in-order slot between $c_i$ and $c_{i+1}$ (and $R_k$ after $c_k$), gives a new binary tree. Doing this for all chains simultaneously gives a map
+$$\Phi_T:\prod_{C}\Tam_{|C|}\longrightarrow\Tam_n .$$
+
+\begin{prop}
+\label{pr:left_chain_product}
+$\Phi_T$ is an isomorphism onto the interval $[T,\popup(T)]$. In particular $$|[T,\popup(T)]|=\prod_{C}\operatorname{Cat}(|C|),$$ 
+the product being over the maximal left chains of $T$.
+\end{prop}
+
+\begin{prop}
+The number of intervals $[S,T]$ of $\Tam_n$ with $T\le \popup(S)$ is
+$\frac{1}{2n+1}\binom{3n}{n}$.
+\end{prop}
+\begin{proof}
+By Proposition~\ref{pr:left_chain_product}, the number of such intervals is $\sum_T\prod_C\operatorname{Cat}(|C|)$. 
+Let $$F(z)=\sum_T z^{|T|}\prod_C\operatorname{Cat}(|C|).$$
+Decompose a nonempty tree $T$ along the maximal left chain $c_1<\dots<c_k$ of its root. The right subtrees $R_1,\dots,R_k$ are arbitrary, and the other maximal left chains of $T$ are those of the $R_i$. Hence
+$$F(z)=1+\sum_{k\ge1}\operatorname{Cat}(k)\,z^kF(z)^k=\mathcal C(zF(z)),$$
+where $\mathcal C(u)=\sum_{k\ge0}\operatorname{Cat}(k)u^k$ satisfies $\mathcal C(u)=1+u\,\mathcal C(u)^2$. Therefore $F=1+zF\cdot F^2=1+zF^3$, which is the generating function of ternary trees.
+\end{proof}
+
+	\begin{table}[H]
+		\centering
+		\begin{tabular}{cccccccccccc}
+		\toprule
+		   $n$ & $1$& $2$ &$3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & $10$ & $11$  \\ \midrule 
+			$A001764$ & $1$ & $3$ & $12$ & $55$ & $273$ & $1428$ & $7752$ & $43263$ & $246675$ & $1430715$ & $8414640$ \\ \midrule 
+		    $A108447$ & $1$ & $4$ & $20$ & $113$ & $688$ & $4404$ & $29219$ & $199140$ & $1385904$ & $9807820$ & $70364704$ \\  \bottomrule
+		\end{tabular}
+		\caption{\centering The size of the meet-closure of $\Fac_\L$ in $\Int_\L$, and the size of the meet-closure of $\Trf_\L$ in $\Trv_\L$, for $\L=\Tam_n$.}
+	\end{table}
+	
+
+	\begin{table}[H]
+		\centering
+		\begin{tabular}{cccccccccccc}
+		\toprule
+		   $n$ & $1$& $2$ &$3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & $10$ & $11$  \\ \midrule 
+		 & $1$ & $3$ & $15$ & $108$ & $1026$ & $12183$ & & & &  &  \\ \midrule 
+		 & $1$ & $4$ & $24$ & $201$ & $2185$ & $29348$ & & & &  &   \\  \bottomrule
+		\end{tabular}
+		\caption{\centering The size of the meet-closure of $\Fac_\L$ in $\Int_\L$, and the size of the meet-closure of $\Trf_\L$ in $\Trv_\L$, for $\L=(\Ss_n,\le_R)$.}
+	\end{table}
+
+
+
+
+\section{Essential transvals}
+
+ \ludovic{There is a better construction of these lattices, which also work for extremal lattices. Clément Chenevière is writing a paper on the lattice of faces, using a construction he calls "splitting". Essential faces are then an intermediate step in this construction. Maybe we could just remove this section.}
+
+\begin{defi}
+    Let $\L$ be a finite semidistributive lattice, and let $S\subset \JIrr(\L)$. We define $\Pos_S(\L)$ as the coarsening of $\L$ obtained by keeping its cover relations labelled by elements of $S$. 
+\end{defi}
+
+	\begin{table}[H]
+		\centering
+		\begin{tabular}{cccccccccccc}
+		\toprule
+		   $n$ & $1$& $2$ &$3$ & $4$ & $5$ & $6$ & $7$ & $8$ & $9$ & $10$ & $11$  \\ \midrule 
+		  $A002212$ & $1$ & $3$ & $10$ & $36$ & $137$ & $543$ & $2219$ & $9285$ &$39587$ & $171369$ & $751236$ \\ \midrule 
+		    $A005572$ & $1$ & $4$ & $17$ & $76$ & $354$ & $1704$ & $8421$ & $42508$ & $218318$ & $1137400$ & $5996938$ \\  \bottomrule
+		\end{tabular}
+		\caption{\centering The number of essential faces, and essential face transvals of $\Tam_n$.}
+	\end{table}
