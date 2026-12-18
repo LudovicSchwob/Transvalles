@@ -202,7 +202,7 @@ The following assertions are equivalent:
 
 Any finite lattice $\L$ can be represented as the lattice of lower sets of a set-colored poset~\cite{HaNo18}, which is the poset $\JIrr(\L)$ with coloring $\gamma(j)=\{m\in \MIrr(\L): j\wedge m=j_*\}$. The last assertion means that join-distributive lattices are the lattices such that $|\gamma(j)|=1$, or equivalently $\gamma(j)=\{\kappa(j)\}$.
 	
-	\section{Definition of transvals and first results}
+	\section{Definition of faces, transvals and first results}
 
 \subsection{Faces}
 
@@ -571,9 +571,9 @@ Throughout this section, $\L$ is a finite lattice, $I=[a,b]$ is an interval of $
 \[
 \Fac(\K)\ \cong\ \Fac(\L)[I_1]\,[I_1\times\{1\}].
 \]
-\item Let $T_x:=\{(x,y)\in\Trv(\L): a\le x\le b,\ a\le y\}$ and $T_y:=\{(x,y)\in\Trv(\L): x\le b,\ a\le y\le b\}$. These are the intervals $[(a,a),(b,\Lmax)]$ and $[(\Lmin,a),(b,b)]$ of $\Trv(\L)$. Let $\widetilde T_y$ be the preimage of $T_y$ under the projection $\Trv(\L)[T_x]\to\Trv(\L)$, which is an interval. Then
+\item Let $T:=\{(x,y)\in\Trv(\L): a\le x\le b,\ a\le y\}$ and $U:=\{(x,y)\in\Trv(\L): x\le b,\ a\le y\le b\}$. These are the intervals $[(a,a),(b,\Lmax)]$ and $[(\Lmin,a),(b,b)]$ of $\Trv(\L)$. Let $\widetilde U$ be the preimage of $U$ under the projection $\Trv(\L)[T]\to\Trv(\L)$, which is an interval. Then
 \[
-\Trv(\K)\ \cong\ \Trv(\L)[T_x]\,[\widetilde T_y].
+\Trv(\K)\ \cong\ \Trv(\L)[T]\,[\widetilde U].
 \]
 \end{itemize}
 \end{prop}
@@ -582,8 +582,6 @@ By induction on the doublings needed to build $\L$, we obtain the following resu
 \begin{cor}
 If $\L$ is a finite congruence-uniform lattice, then $\Int(\L)$, $\Fac(\L)$, $\Trv(\L)$ and $\Trf(\L)$ are congruence-uniform.
 \end{cor}
-
-The proof also gives $|\Fac(\K)|=|\Fac(\L)|+2|I_1|$ and $|\Trv(\K)|=|\Trv(\L)|+|T_x|+|T_y|+|T_x\cap T_y|$, with $T_x\cap T_y=\Trv(\L)\cap(I\times I)$.
 
 \section{Canonical join-representations}
 \label{sec:trv_cjr}
